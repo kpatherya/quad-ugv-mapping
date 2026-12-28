@@ -109,6 +109,15 @@ docker run --rm -it --platform linux/amd64 heterogeneous-mapping:foxy
 On Apple Silicon, `linux/amd64` emulation improves compatibility with the Foxy
 image but is not appropriate for performance measurements or camera access.
 
+### Build check (December 2026)
+
+In the `osrf/ros:foxy-desktop` image on Linux amd64, with system dependencies
+from rosdep, these packages compiled: `point_cloud_converter`, `camera_model`,
+`feature_tracker`, `pose_graph`, `config_pkg`, `cv_bridge`, `image_geometry`
+and `octomap_msgs`. `vins_estimator` and `octomap_server` need `pcl_ros`
+(`ros-foxy-pcl-ros`), which could not be installed on the test machine, so
+they and the EuRoC and RealSense runs were not verified.
+
 ## Build profiles
 
 ```bash

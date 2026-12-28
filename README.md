@@ -81,6 +81,7 @@ known limitations.
 git clone https://github.com/kpatherya/quad-ugv-mapping.git
 cd quad-ugv-mapping
 source /opt/ros/foxy/setup.bash
+rosdep update --include-eol-distros   # Foxy is EOL; plain `rosdep update` skips it
 rosdep install --from-paths src --ignore-src --rosdistro foxy -r -y
 ./tools/build_workspace.sh mapping
 source install/setup.bash

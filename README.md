@@ -81,6 +81,7 @@ known limitations.
 git clone https://github.com/kpatherya/quad-ugv-mapping.git
 cd quad-ugv-mapping
 source /opt/ros/foxy/setup.bash
+rosdep update --include-eol-distros   # Foxy is EOL; plain `rosdep update` skips it
 rosdep install --from-paths src --ignore-src --rosdistro foxy -r -y
 ./tools/build_workspace.sh mapping
 source install/setup.bash
@@ -107,6 +108,15 @@ docker run --rm -it --platform linux/amd64 heterogeneous-mapping:foxy
 
 On Apple Silicon, `linux/amd64` emulation improves compatibility with the Foxy
 image but is not appropriate for performance measurements or camera access.
+
+### Build check (December 2026)
+
+In the `osrf/ros:foxy-desktop` image on Linux amd64, with system dependencies
+from rosdep, these packages compiled: `point_cloud_converter`, `camera_model`,
+`feature_tracker`, `pose_graph`, `config_pkg`, `cv_bridge`, `image_geometry`
+and `octomap_msgs`. `vins_estimator` and `octomap_server` need `pcl_ros`
+(`ros-foxy-pcl-ros`), which could not be installed on the test machine, so
+they and the EuRoC and RealSense runs were not verified.
 
 ## Build profiles
 
